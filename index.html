@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT-Enabled Smart Agriculture Monitoring System</title>
+  <meta name="description" content="A demo website for an IoT-based smart agriculture system: sensor monitoring dashboard and automatic irrigation.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand"><img src="assets/images/logo.svg" alt="Logo"><span>AgriSense IoT</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#components">Components</a>
+        <a href="#working">Working</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#automation">Irrigation</a>
+        <div class="dropdown" id="moreDropdown">
+          <button class="dropdown-btn" id="moreBtn" aria-haspopup="true">More &#9662;</button>
+          <div class="dropdown-menu">
+            <a href="#advantages">Advantages</a>
+            <a href="#future">Future Scope</a>
+            <a href="#conclusion">Conclusion</a>
+          </div>
+        </div>
+        <a href="login.html" class="btn btn-primary btn-sm" id="authLink">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME / HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-top">&#127793; IoT Project &middot; 1st Year B.Tech</span>
+          <h1>IoT-Enabled <span>Smart Agriculture</span> Monitoring System</h1>
+          <p class="lead">Watch soil moisture, temperature, humidity and light in real time &mdash; and let the system water the crops only when they really need it.</p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary">Open Live Dashboard</a>
+            <a href="#introduction" class="btn btn-outline">Explore the Project</a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">&#128225; 4 Sensors</span>
+            <span class="chip">&#129504; ESP32 Controller</span>
+            <span class="chip">&#128167; Auto Irrigation</span>
+            <span class="chip">&#9729;&#65039; MQTT + Dashboard</span>
+          </div>
+        </div>
+        <img class="hero-img" src="assets/images/hero.svg" alt="Smart farm with a sensor pole and wireless signal">
+      </div>
+    </section>
+
+    <!-- ================= PROJECT INTRODUCTION ================= -->
+    <section class="section" id="introduction">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Project Introduction</span>
+          <h2>What is this project about?</h2>
+          <p>Farming decisions are often made by guessing. This project replaces guessing with live data.</p>
+        </div>
+        <div class="split reveal">
+          <div>
+            <p>The <b>IoT-Enabled Smart Agriculture Monitoring System</b> helps a farmer check the condition of the field remotely. Sensors measure <b>soil moisture, temperature, humidity and light intensity</b>. A microcontroller (an <b>ESP32</b>) reads these values and sends them over Wi-Fi to an IoT platform such as ThingSpeak, Blynk or Node-RED.</p>
+            <p>The platform shows the data as charts and gauges and sends an alert when a value goes outside the desired range. Based on the readings, the system can <b>switch the irrigation pump automatically</b> or notify the farmer to take action.</p>
+            <p>This makes farming more productive, reduces manual effort and saves water &mdash; a small step towards sustainable agriculture.</p>
+            <a href="#working" class="btn btn-outline btn-sm">See how it works &rarr;</a>
+          </div>
+          <div class="card earth">
+            <h3>&#127981; Industry relevance</h3>
+            <p style="margin-bottom:10px">Smart agriculture combines IoT sensing, automation and analytics to reduce water and fertiliser usage by up to 30%. Similar systems are used by agritech startups and farms with platforms like AWS IoT Core, Azure FarmBeats and John Deere Operations Center.</p>
+            <h3 style="margin-top:14px">&#127758; Where it is used</h3>
+            <ul class="check-list" style="margin-top:8px">
+              <li>Polyhouse and nursery automation</li>
+              <li>Drip irrigation systems</li>
+              <li>Remote soil analytics for precision farming</li>
+              <li>Agricultural training labs and university demos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OBJECTIVES ================= -->
+    <section class="section section-green" id="objectives">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Objectives</span>
+          <h2>What we want to achieve</h2>
+          <p>Six clear goals guide the design of the system.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon">&#128225;</div><h3>Real-time monitoring</h3><p>Measure soil moisture, temperature, humidity and light intensity continuously in the field.</p></div>
+          <div class="card reveal"><div class="icon">&#9729;&#65039;</div><h3>Stream data to the cloud</h3><p>Send readings over Wi-Fi using MQTT so they can be viewed from anywhere.</p></div>
+          <div class="card reveal"><div class="icon">&#128167;</div><h3>Automate irrigation</h3><p>Switch the pump (and optionally fan or light) using simple threshold rules.</p></div>
+          <div class="card reveal"><div class="icon">&#128738;&#65039;</div><h3>Save water &amp; effort</h3><p>Water only when needed, cutting water wastage and manual labour.</p></div>
+          <div class="card reveal"><div class="icon">&#128276;</div><h3>Send alerts</h3><p>Warn the farmer when soil is too dry or the temperature is too high.</p></div>
+          <div class="card reveal"><div class="icon">&#128200;</div><h3>Visualise the data</h3><p>Show gauges and trend charts so better crop decisions can be made.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPONENTS USED ================= -->
+    <section class="section" id="components">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Components Used</span>
+          <h2>Hardware &amp; software building blocks</h2>
+          <p>Use the buttons to filter the components by type.</p>
+        </div>
+
+        <div class="filters" id="compFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="sensor">Sensors</button>
+          <button class="filter-btn" data-filter="control">Controller &amp; Actuators</button>
+          <button class="filter-btn" data-filter="software">Software &amp; Cloud</button>
+          <button class="filter-btn" data-filter="power">Power &amp; Protection</button>
+        </div>
+
+        <div class="grid grid-3" id="compGrid">
+          <div class="card comp-card" data-cat="control"><div class="icon">&#129504;</div><h3>ESP32 Microcontroller</h3><p>The brain of the system. Has built-in Wi-Fi/Bluetooth, reads all sensors and publishes data to the broker.</p></div>
+          <div class="card comp-card" data-cat="sensor"><div class="icon">&#127793;</div><h3>Capacitive Soil Moisture Sensor</h3><p>Measures water content in the soil. Capacitive type lasts longer than resistive types.</p><span class="pin">AO &rarr; GPIO 34</span></div>
+          <div class="card comp-card" data-cat="sensor"><div class="icon">&#127777;&#65039;</div><h3>DHT11 / DHT22</h3><p>Digital sensor for air temperature and humidity.</p><span class="pin">Data &rarr; GPIO 4</span></div>
+          <div class="card comp-card" data-cat="sensor"><div class="icon">&#9728;&#65039;</div><h3>LDR (Light Sensor)</h3><p>Resistance changes with light. Connected as a voltage divider to give light intensity.</p><span class="pin">Divider &rarr; GPIO 35</span></div>
+          <div class="card comp-card" data-cat="sensor"><div class="icon">&#128300;</div><h3>Optional: DS18B20 &amp; BH1750</h3><p>DS18B20 measures soil temperature; BH1750 gives accurate light in lux.</p></div>
+          <div class="card comp-card" data-cat="control"><div class="icon">&#128268;</div><h3>5 V Relay Module</h3><p>An electrical switch controlled by the ESP32. Use an opto-coupled relay for isolation.</p><span class="pin">IN &rarr; GPIO 25</span></div>
+          <div class="card comp-card" data-cat="control"><div class="icon">&#128738;&#65039;</div><h3>Water Pump</h3><p>Moves water to the crops. Powered from an external 5/12 V supply through the relay contacts.</p></div>
+          <div class="card comp-card" data-cat="software"><div class="icon">&#128228;</div><h3>MQTT Broker</h3><p>A lightweight messaging service (Mosquitto, HiveMQ or AWS IoT) that carries data between devices.</p></div>
+          <div class="card comp-card" data-cat="software"><div class="icon">&#128202;</div><h3>Dashboard Platform</h3><p>Node-RED, ThingSpeak or Blynk show live gauges and charts, and send pump commands. Grafana can plot history.</p></div>
+          <div class="card comp-card" data-cat="power"><div class="icon">&#128267;</div><h3>Power Supply</h3><p>5 V adapter, or a solar panel with Li-ion battery and TP4056 charger for remote fields.</p></div>
+          <div class="card comp-card" data-cat="power"><div class="icon">&#128230;</div><h3>Weatherproof Enclosure</h3><p>IP65 box with silicone-sealed sensor ports and a desiccant pack to keep electronics dry.</p></div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Component</th><th>Connected to</th><th>Wiring note</th></tr></thead>
+            <tbody>
+              <tr><td>Soil Moisture Sensor</td><td>GPIO 34 (ADC)</td><td>VCC &rarr; 3.3 V, GND &rarr; GND</td></tr>
+              <tr><td>DHT11 / DHT22</td><td>GPIO 4</td><td>Use a 10 k&Omega; pull-up resistor on the data line</td></tr>
+              <tr><td>LDR</td><td>GPIO 35 (ADC)</td><td>Build a voltage divider with a fixed resistor</td></tr>
+              <tr><td>Relay Module</td><td>GPIO 25</td><td>VCC &rarr; 5 V, GND &rarr; GND; pump powered separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKING PRINCIPLE ================= -->
+    <section class="section section-alt" id="working">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Working Principle</span>
+          <h2>From the field to the pump</h2>
+          <p>Click a stage, or press <b>Run Demo</b> to watch data travel through the system.</p>
+        </div>
+
+        <div class="pipeline" id="pipeline">
+          <button class="stage active" data-stage="0"><span class="ico">&#127793;</span><span class="lbl">1. Sense</span></button>
+          <button class="stage" data-stage="1"><span class="ico">&#129504;</span><span class="lbl">2. Process</span></button>
+          <button class="stage" data-stage="2"><span class="ico">&#128246;</span><span class="lbl">3. Send</span></button>
+          <button class="stage" data-stage="3"><span class="ico">&#128202;</span><span class="lbl">4. Display</span></button>
+          <button class="stage" data-stage="4"><span class="ico">&#9878;&#65039;</span><span class="lbl">5. Decide</span></button>
+          <button class="stage" data-stage="5"><span class="ico">&#128167;</span><span class="lbl">6. Act</span></button>
+        </div>
+
+        <div class="stage-detail reveal">
+          <div class="card">
+            <h3 id="stageTitle">1. Sense</h3>
+            <p id="stageText">Sensors in the field measure soil moisture, air temperature, humidity and light intensity.</p>
+            <div class="demo-controls">
+              <button class="btn btn-primary btn-sm" id="runDemo">&#9654; Run Demo</button>
+              <button class="btn btn-outline btn-sm" id="prevStage">&larr; Previous</button>
+              <button class="btn btn-outline btn-sm" id="nextStage">Next &rarr;</button>
+            </div>
+          </div>
+          <div class="code-box"><small id="stageCodeLabel">What happens here</small><span id="stageCode"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP-BY-STEP IMPLEMENTATION ================= -->
+    <section class="section" id="implementation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Step-by-Step Implementation</span>
+          <h2>How to build it in 10 steps</h2>
+          <p>Open each step. Tick <b>Mark as done</b> to track your progress.</p>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-text"><span>Your progress</span><span id="progressText">0 of 10 steps</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <div class="accordion" id="accordion">
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">1</span><span class="acc-title">Architecture &amp; Components</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Design the field-to-cloud pipeline: sensors &rarr; microcontroller &rarr; network &rarr; cloud &rarr; dashboard &amp; control.</p>
+              <h4>Why</h4><p>To collect soil and weather data, decide irrigation actions and give the farmer remote visibility.</p>
+              <h4>How</h4>
+              <ul><li>MCU: ESP32 (Wi-Fi/BLE)</li><li>Sensors: capacitive soil moisture, DHT11/DHT22, LDR</li><li>Actuator: 5 V relay module for the pump</li><li>Connectivity: MQTT over Wi-Fi to a broker (Mosquitto / AWS IoT)</li><li>UI: Node-RED, ThingSpeak or Blynk</li><li>Power: 5 V supply or solar panel + Li-ion battery + TP4056</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">2</span><span class="acc-title">Wiring &amp; Safety</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Connect the sensors and relay to the ESP32.</p>
+              <h4>Why</h4><p>Reliable wiring gives accurate data and safe switching.</p>
+              <h4>How</h4>
+              <ul><li>Soil sensor: AO &rarr; GPIO 34, VCC &rarr; 3.3 V, GND &rarr; GND</li><li>DHT11/22: Data &rarr; GPIO 4 with a 10 k&Omega; pull-up</li><li>LDR: voltage divider &rarr; GPIO 35</li><li>Relay: IN &rarr; GPIO 25, VCC &rarr; 5 V, GND &rarr; GND</li><li>Use an opto-coupled relay and power the pump from an external supply</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">3</span><span class="acc-title">Firmware (Data Acquisition + MQTT Publish)</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Write ESP32 code that reads the sensors and publishes the values to MQTT topics.</p>
+              <h4>Why</h4><p>To transmit real-time data to the dashboard and trigger rules.</p>
+              <h4>How</h4>
+              <ul><li>Install the WiFi, PubSubClient and DHT libraries in Arduino IDE</li><li>Connect to Wi-Fi, then to the broker</li><li>Every 5 seconds read temperature, humidity, soil and light</li><li>Publish a JSON message to <code>farm/node1/data</code></li><li>Simple rule in code: if soil value is low, switch the relay on and publish <code>PumpON</code> to <code>farm/node1/status</code></li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">4</span><span class="acc-title">MQTT Broker &amp; Dashboard</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Set up the cloud interface for data and control.</p>
+              <h4>Why</h4><p>To see sensor data and switch the pump remotely.</p>
+              <h4>How</h4>
+              <ul><li>Option A &ndash; Blynk IoT: add Temperature, Soil Moisture, Light and Relay Switch widgets on virtual pins V1&ndash;V4</li><li>Option B &ndash; Node-RED: flow <em>mqtt in &rarr; json &rarr; chart + gauge</em>, and <em>mqtt out</em> for manual pump commands</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">5</span><span class="acc-title">Cloud Analytics (Optional)</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Store long-term data and get insights from it.</p>
+              <h4>Why</h4><p>To find patterns and predict when irrigation will be needed.</p>
+              <h4>How</h4>
+              <ul><li>Publish readings to a ThingSpeak channel using its HTTP API key</li><li>Use a MATLAB analysis script to compare soil moisture with weather data</li><li>Predict the next irrigation time from the soil drying rate, temperature and humidity</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">6</span><span class="acc-title">Automation &amp; Rules</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Create threshold-based and schedule-based controls.</p>
+              <h4>Why</h4><p>To water automatically and reduce manual work.</p>
+              <h4>How</h4>
+              <ul><li>If soil is below the threshold AND light is above 500 (late morning) &rarr; pump ON</li><li>If rain is forecast &rarr; skip irrigation (weather API)</li><li>Otherwise &rarr; pump OFF</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">7</span><span class="acc-title">Data Visualization</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Plot live and past readings with colour bands and alerts.</p>
+              <h4>Why</h4><p>Visual insight helps optimise water usage and crop conditions.</p>
+              <h4>How</h4>
+              <ul><li>Panels: soil moisture trend, temperature vs humidity, pump state timeline, daily water usage</li><li>Alert example: &ldquo;moisture is low for 2 hours&rdquo;</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">8</span><span class="acc-title">Hardware Enclosure &amp; Deployment</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Protect the electronics from rain and field conditions.</p>
+              <h4>Why</h4><p>Farm environments are wet, dusty and hot, so the design must be weatherproof.</p>
+              <h4>How</h4>
+              <ul><li>Use an IP65 plastic box and silicone-seal the sensor ports</li><li>Put a desiccant pack inside</li><li>Run sensor cables through conduit</li><li>Optional: 5 V / 1 A solar panel with TP4056 and an 18650 battery</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">9</span><span class="acc-title">Expansion Ideas</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Add features for research or start-up use.</p>
+              <h4>Why</h4><p>To prepare for larger, scalable IoT applications.</p>
+              <h4>How</h4>
+              <ul><li>pH and EC sensors for fertiliser control</li><li>Ultrasonic sensor for water tank level</li><li>LoRa or ESP-NOW for farms without Wi-Fi</li><li>TinyML model for crop health classification</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head"><span class="acc-num">10</span><span class="acc-title">Validation &amp; Performance Testing</span><span class="acc-arrow">&#9662;</span></button>
+            <div class="acc-body">
+              <h4>What</h4><p>Compare the system readings with reference instruments.</p>
+              <h4>Why</h4><p>To check accuracy and calibrate the thresholds.</p>
+              <h4>How</h4>
+              <ul><li>Compare soil moisture with a handheld meter (within &plusmn;10%)</li><li>Check humidity against a weather station</li><li>Compare relay ON time with a manual timer</li><li>Measure battery backup hours</li></ul>
+              <label class="acc-done"><input type="checkbox" class="step-check"> Mark as done</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SENSOR MONITORING DASHBOARD (preview) ================= -->
+    <section class="section section-green" id="dashboard">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Sensor Monitoring Dashboard</span>
+          <h2>Live field readings</h2>
+          <p>These tiles update every few seconds with sample data. The full dashboard has gauges, trend charts, alerts and the pump control.</p>
+        </div>
+
+        <div class="live-tiles">
+          <div class="tile"><div class="ico">&#127793;</div><div class="val" data-live="soil">--</div><div class="name">Soil Moisture</div></div>
+          <div class="tile"><div class="ico">&#127777;&#65039;</div><div class="val" data-live="temp">--</div><div class="name">Temperature</div></div>
+          <div class="tile"><div class="ico">&#128167;</div><div class="val" data-live="hum">--</div><div class="name">Humidity</div></div>
+          <div class="tile"><div class="ico">&#9728;&#65039;</div><div class="val" data-live="light">--</div><div class="name">Light Intensity</div></div>
+        </div>
+
+        <div class="center reveal">
+          <a href="dashboard.html" class="btn btn-primary">Open Full Dashboard</a>
+          <p style="margin-top:10px;color:var(--muted);font-size:.92rem">You will be asked to log in first (demo login).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AUTOMATION AND IRRIGATION ================= -->
+    <section class="section" id="automation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Automation and Irrigation</span>
+          <h2>Try the irrigation rules yourself</h2>
+          <p>Move the sliders to change the field conditions and see whether the pump would switch ON.</p>
+        </div>
+
+        <div class="split">
+          <div class="sim-box reveal">
+            <div class="sim-row">
+              <label for="simSoil">Soil Moisture <span id="simSoilVal">50%</span></label>
+              <input type="range" id="simSoil" min="0" max="100" value="50">
+            </div>
+            <div class="sim-row">
+              <label for="simLight">Light Intensity <span id="simLightVal">650 lux</span></label>
+              <input type="range" id="simLight" min="0" max="1000" step="10" value="650">
+            </div>
+            <label class="sim-check"><input type="checkbox" id="simRain"> Rain is forecast today</label>
+            <div class="sim-result off" id="simResult">Pump OFF<small>Soil moisture is enough.</small></div>
+          </div>
+
+          <div>
+            <div class="card earth reveal" style="margin-bottom:18px">
+              <h3>&#9878;&#65039; Rules used in this project</h3>
+              <ul class="check-list" style="margin-top:10px">
+                <li>If soil moisture is <b>below 35%</b> and there is enough daylight (light &gt; 500) &rarr; pump <b>ON</b></li>
+                <li>If <b>rain is forecast</b> &rarr; skip irrigation</li>
+                <li>When soil reaches the target level &rarr; pump <b>OFF</b></li>
+                <li>Farmer can always switch to <b>manual control</b></li>
+              </ul>
+            </div>
+            <div class="card reveal">
+              <h3>Why moisture-based control?</h3>
+              <p>It stops the pump from running too long or running dry, which saves water and extends the life of the motor.</p>
+              <a href="dashboard.html" class="btn btn-primary btn-sm" style="margin-top:14px">Try the pump on the dashboard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADVANTAGES ================= -->
+    <section class="section section-alt" id="advantages">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Advantages</span>
+          <h2>Why smart farming pays off</h2>
+          <p>Figures below are the project's reference facts.</p>
+        </div>
+
+        <div class="counter-grid reveal">
+          <div class="counter"><div class="num"><span class="count" data-target="30">0</span>%</div><div class="txt">less water and fertiliser (up to)</div></div>
+          <div class="counter"><div class="num"><span class="count" data-target="40">0</span>%</div><div class="txt">less manual labour</div></div>
+          <div class="counter"><div class="num">&gt;<span class="count" data-target="25">0</span>%</div><div class="txt">longer pump motor life</div></div>
+          <div class="counter"><div class="num">$<span class="count" data-target="28">0</span>B</div><div class="txt">IoT agriculture market by 2032</div></div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon">&#9201;&#65039;</div><h3>Real-time insight</h3><p>Know the exact condition of the field at any moment.</p></div>
+          <div class="card reveal"><div class="icon">&#128241;</div><h3>Remote access</h3><p>Check data and control the pump from a phone or laptop.</p></div>
+          <div class="card reveal"><div class="icon">&#128167;</div><h3>Water efficiency</h3><p>Irrigation happens only when the soil needs it.</p></div>
+          <div class="card reveal"><div class="icon">&#127806;</div><h3>Better crop health</h3><p>Stable soil moisture helps crops grow well.</p></div>
+          <div class="card reveal"><div class="icon">&#128176;</div><h3>Low cost</h3><p>ESP32 and basic sensors are cheap and easy to find.</p></div>
+          <div class="card reveal"><div class="icon">&#9851;&#65039;</div><h3>Eco-friendly</h3><p>Less wastage of water and energy supports sustainable farming.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUTURE SCOPE ================= -->
+    <section class="section" id="future">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Future Scope</span>
+          <h2>Where can this project go next?</h2>
+          <p>The basic system can be extended in many directions.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card future-card reveal"><h3>&#129514; pH &amp; EC sensors</h3><p>Monitor soil nutrients and control fertiliser dosing.</p></div>
+          <div class="card future-card reveal"><h3>&#128738;&#65039; Water tank level sensor</h3><p>Use an ultrasonic sensor to manage the water supply.</p></div>
+          <div class="card future-card reveal"><h3>&#128225; LoRa / ESP-NOW</h3><p>Connect remote farms that have no Wi-Fi coverage.</p></div>
+          <div class="card future-card reveal"><h3>&#129302; TinyML crop health</h3><p>Train a small model (for example on Edge Impulse) to classify crop health.</p></div>
+          <div class="card future-card reveal"><h3>&#127780;&#65039; Weather API integration</h3><p>Skip irrigation automatically when rain is forecast.</p></div>
+          <div class="card future-card reveal"><h3>&#9729;&#65039; Cloud analytics</h3><p>Predict the next irrigation time from the soil drying rate and weather.</p></div>
+          <div class="card future-card reveal"><h3>&#9728;&#65039; Solar power</h3><p>Run the node on a solar panel and battery for fully off-grid use.</p></div>
+          <div class="card future-card reveal"><h3>&#128276; Mobile alerts</h3><p>Send SMS or app notifications when readings go out of range.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONCLUSION ================= -->
+    <section class="section section-green" id="conclusion">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="tag">Conclusion</span>
+          <h2>Smarter farming with IoT</h2>
+        </div>
+        <div class="conclusion-box reveal">
+          <p>The IoT-Enabled Smart Agriculture Monitoring System shows how low-cost sensors, an ESP32 and a simple dashboard can modernise farming. By measuring soil moisture, temperature, humidity and light in real time and automating irrigation, it saves water, reduces effort and supports healthier crops.</p>
+          <p>It is a practical, eco-friendly and data-driven solution &mdash; and a great starting point for learning IoT, automation and cloud dashboards.</p>
+          <a href="dashboard.html" class="btn btn-primary">See it in action</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <a href="#home">Home</a><a href="#introduction">Introduction</a><a href="#components">Components</a>
+        <a href="#implementation">Implementation</a><a href="dashboard.html">Dashboard</a><a href="login.html">Login</a>
+      </div>
+      <p>&copy; <span id="year">2026</span> IoT-Enabled Smart Agriculture Monitoring System &middot; College project demo. All sensor values are simulated.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Smart Agriculture Monitoring</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash-body">
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="Logo"><span>AgriSense IoT</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#home">Home</a>
+        <a href="#sensors">Sensors</a>
+        <a href="#trends">Trends</a>
+        <a href="#irrigation">Irrigation</a>
+        <a href="#log">Activity Log</a>
+        <a href="index.html#implementation">Project Guide</a>
+        <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= TOP STRIP ================= -->
+    <section class="dash-top">
+      <div class="container dash-top-inner">
+        <div>
+          <h1>Welcome, <span id="userName">Farmer</span> &#128075;</h1>
+          <p>Field Node 1 &middot; Last update: <b id="lastUpdate">--:--:--</b></p>
+        </div>
+        <div class="toolbar">
+          <span class="live-pill"><span class="dot" id="liveDot"></span><span id="liveText">Live (simulated)</span></span>
+          <button class="btn btn-outline btn-sm" id="pauseBtn">&#10074;&#10074; Pause</button>
+          <button class="btn btn-earth btn-sm" id="dryBtn">&#127964;&#65039; Simulate dry soil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SENSOR CARDS ================= -->
+    <section class="dash-section" id="sensors">
+      <div class="container">
+        <h2>Sensor Monitoring</h2>
+        <div class="sensor-grid">
+
+          <div class="sensor-card" id="card-soil">
+            <div class="sensor-head"><span><span class="ico">&#127793;</span> Soil Moisture</span><span class="status-badge" id="badge-soil">--</span></div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="40"/><circle class="ring-fg" id="ring-soil" cx="50" cy="50" r="40"/></svg>
+              <div class="ring-val"><span id="val-soil">--</span><small>%</small></div>
+            </div>
+            <canvas class="spark" id="spark-soil"></canvas>
+          </div>
+
+          <div class="sensor-card" id="card-temp">
+            <div class="sensor-head"><span><span class="ico">&#127777;&#65039;</span> Temperature</span><span class="status-badge" id="badge-temp">--</span></div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="40"/><circle class="ring-fg" id="ring-temp" cx="50" cy="50" r="40"/></svg>
+              <div class="ring-val"><span id="val-temp">--</span><small>&deg;C</small></div>
+            </div>
+            <canvas class="spark" id="spark-temp"></canvas>
+          </div>
+
+          <div class="sensor-card" id="card-hum">
+            <div class="sensor-head"><span><span class="ico">&#128167;</span> Humidity</span><span class="status-badge" id="badge-hum">--</span></div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="40"/><circle class="ring-fg" id="ring-hum" cx="50" cy="50" r="40"/></svg>
+              <div class="ring-val"><span id="val-hum">--</span><small>%</small></div>
+            </div>
+            <canvas class="spark" id="spark-hum"></canvas>
+          </div>
+
+          <div class="sensor-card" id="card-light">
+            <div class="sensor-head"><span><span class="ico">&#9728;&#65039;</span> Light</span><span class="status-badge" id="badge-light">--</span></div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="40"/><circle class="ring-fg" id="ring-light" cx="50" cy="50" r="40"/></svg>
+              <div class="ring-val"><span id="val-light">--</span><small>lux</small></div>
+            </div>
+            <canvas class="spark" id="spark-light"></canvas>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TREND CHART ================= -->
+    <section class="dash-section" id="trends">
+      <div class="container">
+        <div class="panel">
+          <h3>Trend Chart (last 20 readings)</h3>
+          <div class="chart-tabs" id="chartTabs">
+            <button class="filter-btn active" data-sensor="soil">Soil Moisture</button>
+            <button class="filter-btn" data-sensor="temp">Temperature</button>
+            <button class="filter-btn" data-sensor="hum">Humidity</button>
+            <button class="filter-btn" data-sensor="light">Light</button>
+          </div>
+          <canvas class="big" id="bigChart"></canvas>
+          <div class="chart-note">
+            <span><span class="legend-box" style="background:#2a9fd6;opacity:.35"></span>Pump was ON</span>
+            <span><span class="legend-box" style="background:#d9534f"></span>Irrigation threshold (soil chart)</span>
+            <span>Older &rarr; Newer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= IRRIGATION CONTROL ================= -->
+    <section class="dash-section" id="irrigation">
+      <div class="container">
+        <h2>Automation &amp; Irrigation</h2>
+        <div class="irrigation-grid">
+
+          <div class="panel">
+            <div class="pump-status">
+              <div class="pump-icon" id="pumpIcon">&#128738;&#65039;</div>
+              <div class="pump-text">
+                <strong id="pumpState">Pump OFF</strong>
+                <span id="pumpReason">Waiting for sensor data...</span>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <span>Irrigation Pump (relay)</span>
+              <label class="switch" aria-label="Pump ON/OFF switch">
+                <input type="checkbox" id="pumpSwitch">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="mode-toggle" id="modeToggle">
+              <button class="mode-btn active" data-mode="auto">&#129302; Auto Mode</button>
+              <button class="mode-btn" data-mode="manual">&#128400;&#65039; Manual Mode</button>
+            </div>
+            <p style="color:var(--muted);font-size:.9rem" id="modeHint">Auto mode: the system switches the pump using the rules. Using the switch changes to manual mode.</p>
+
+            <div class="stat-row">
+              <div class="stat"><b id="statRuntime">0 s</b><span>Pump run time</span></div>
+              <div class="stat"><b id="statWater">0.0 L</b><span>Water used (est.)</span></div>
+              <div class="stat"><b id="statCycles">0</b><span>Pump cycles</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Automation Rules</h3>
+            <div class="sim-row">
+              <label for="threshold">Irrigate when soil is below <span id="thresholdVal">35%</span></label>
+              <input type="range" id="threshold" min="20" max="60" value="35">
+            </div>
+            <label class="sim-check"><input type="checkbox" id="daylightCheck" checked> Only irrigate in daylight (light &gt; 500 lux)</label>
+            <label class="sim-check"><input type="checkbox" id="rainCheck"> Rain forecast &ndash; skip irrigation</label>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:10px">The pump stops automatically when soil moisture reaches the target (<b id="targetVal">60%</b>). Pump flow is assumed to be 2 litres per minute.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACTIVITY LOG ================= -->
+    <section class="dash-section" id="log">
+      <div class="container">
+        <div class="panel">
+          <h3>Activity Log &amp; Alerts</h3>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="dash-note">Demo only &mdash; all values are randomly generated by JavaScript. No real sensors are connected.</p>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
